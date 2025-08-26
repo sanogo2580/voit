@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audi A8 L - Détails Premium</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'audi': '#000000',
+            'audi-accent': '#ed1c24',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .carousel {
+      scroll-snap-type: x mandatory;
+    }
+    .carousel-item {
+      scroll-snap-align: start;
+    }
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      background-color: rgba(237, 28, 36, 0.1);
+    }
+    .gradient-bg {
+      background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+    }
+    .highlight-box {
+      position: relative;
+    }
+    .highlight-box::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background-color: #3f0d3c;
+    }
+  </style>
+</head>
+<body class="gradient-bg">
+  <!-- Header -->
+  <header class="bg-audi text-white py-4 shadow-md">
+    <div class="container mx-auto px-6 flex justify-between items-center">
+      <div class="flex items-center">
+        <i class="fas fa-car text-audi-accent text-2xl mr-2"></i>
+        <span class="text-xl font-bold">Audi Premium Selection</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container mx-auto px-4 py-8">
+    <!-- Breadcrumbs -->
+    <div class="flex items-center text-sm text-gray-600 mb-6">
+      <a href="index.html" class="hover:text-audi-accent">Accueil</a>
+      <i class="fas fa-chevron-right mx-2 text-xs"></i>
+      <a href="inventaire.html" class="hover:text-audi-accent">Inventaire</a>
+      <i class="fas fa-chevron-right mx-2 text-xs"></i>
+      <span class="text-audi">Audi A8 L</span>
+    </div>
+
+    <!-- Car Gallery -->
+    <div class="mb-8 bg-white rounded-xl shadow-md overflow-hidden">
+      <div class="relative">
+        <!-- Main Image -->
+        <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" 
+             alt="Audi A8 L" 
+             class="w-full h-96 object-cover">
+        
+        <!-- Favorite Button -->
+        <button class="absolute top-4 right-4 bg-white p-3 rounded-full shadow-md hover:bg-gray-100 transition">
+          <i class="fas fa-heart text-audi-accent text-xl"></i>
+        </button>
+        
+        <!-- Price Tag -->
+        <div class="absolute bottom-4 left-4 bg-audi-accent text-white px-4 py-2 rounded-md shadow-lg">
+          <span class="font-bold text-lg">78 500 €</span>
+        </div>
+      </div>
+      
+      <!-- Thumbnail Carousel -->
+      <div class="p-4">
+        <div class="flex space-x-4 overflow-x-auto carousel pb-2">
+          <div class="carousel-item flex-shrink-0">
+            <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" 
+                 alt="Audi A8 L" 
+                 class="w-24 h-16 object-cover rounded cursor-pointer hover:opacity-80 transition">
+          </div>
+          <div class="carousel-item flex-shrink-0">
+            <img src="https://images.unsplash.com/photo-1555353540-64580b51c258?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2071&q=80" 
+                 alt="Audi A8 L Interior" 
+                 class="w-24 h-16 object-cover rounded cursor-pointer hover:opacity-80 transition">
+          </div>
+          <div class="carousel-item flex-shrink-0">
+            <img src="https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" 
+                 alt="Audi A8 L Dashboard" 
+                 class="w-24 h-16 object-cover rounded cursor-pointer hover:opacity-80 transition">
+          </div>
+          <div class="carousel-item flex-shrink-0">
+            <img src="https://images.unsplash.com/photo-1494905998402-395d579af72f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" 
+                 alt="Audi A8 L Backseat" 
+                 class="w-24 h-16 object-cover rounded cursor-pointer hover:opacity-80 transition">
+          </div>
+          <div class="carousel-item flex-shrink-0">
+            <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2083&q=80" 
+                 alt="Audi A8 L Engine" 
+                 class="w-24 h-16 object-cover rounded cursor-pointer hover:opacity-80 transition">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Details Section -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <!-- Left Column -->
+      <div class="lg:col-span-2">
+        <!-- Title and Basic Info -->
+        <div class="bg-white rounded-xl shadow-md p-6 mb-6">
+          <h1 class="text-3xl font-bold text-gray-900 mb-2">Audi A8 L 55 TFSI quattro</h1>
+          <p class="text-audi-accent font-medium mb-4">Année 2023 | 15 000 km | Diesel</p>
+          
+          <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-6">
+            <div class="bg-gray-50 p-3 rounded-lg">
+              <p class="text-gray-600 text-sm">Puissance</p>
+              <p class="font-bold">286 ch</p>
+            </div>
+            <div class="bg-gray-50 p-3 rounded-lg">
+              <p class="text-gray-600 text-sm">Transmission</p>
+              <p class="font-bold">Automatique</p>
+            </div>
+            <div class="bg-gray-50 p-3 rounded-lg">
+              <p class="text-gray-600 text-sm">Couleur</p>
+              <p class="font-bold">Noir métallisé</p>
+            </div>
+            <div class="bg-gray-50 p-3 rounded-lg">
+              <p class="text-gray-600 text-sm">Consommation</p>
+              <p class="font-bold">6.8L/100km</p>
+            </div>
+            <div class="bg-gray-50 p-3 rounded-lg">
+              <p class="text-gray-600 text-sm">CO2</p>
+              <p class="font-bold">178 g/km</p>
+            </div>
+            <div class="bg-gray-50 p-3 rounded-lg">
+              <p class="text-gray-600 text-sm">Garantie</p>
+              <p class="font-bold">24 mois</p>
+            </div>
+          </div>
+          
+          <div class="highlight-box bg-gray-50 p-4 rounded-lg mb-6">
+            <h3 class="text-xl font-bold text-gray-900 mb-3">Description</h3>
+            <p class="text-gray-700">
+              L'Audi A8 L incarne l'excellence allemande dans le segment des berlines de luxe. Ce modèle 2023, 
+              avec seulement 15 000 km au compteur, combine élégance, technologie et performance. 
+              Dotée du système quattro, d'un intérieur en cuir Valcona, de sièges massants chauffants et ventilés, 
+              et d'un système audio Bang & Olufsen 3D, cette A8 L offre un confort inégalé.
+            </p>
+          </div>
+          
+          <div class="highlight-box bg-gray-50 p-4 rounded-lg">
+            <h3 class="text-xl font-bold text-gray-900 mb-3">Équipements Principaux</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="flex items-start">
+                <div class="feature-icon rounded-full flex items-center justify-center mr-3">
+                  <i class="fas fa-shield-alt text-audi-accent"></i>
+                </div>
+                <div>
+                  <p class="font-bold">Sécurité</p>
+                  <p class="text-sm text-gray-600">Audi pre sense, caméra 360°, aide au stationnement</p>
+                </div>
+              </div>
+              <div class="flex items-start">
+                <div class="feature-icon rounded-full flex items-center justify-center mr-3">
+                  <i class="fas fa-tachometer-alt text-audi-accent"></i>
+                </div>
+                <div>
+                  <p class="font-bold">Conduite</p>
+                  <p class="text-sm text-gray-600">Audi drive select, suspension adaptive</p>
+                </div>
+              </div>
+              <div class="flex items-start">
+                <div class="feature-icon rounded-full flex items-center justify-center mr-3">
+                  <i class="fas fa-music text-audi-accent"></i>
+                </div>
+                <div>
+                  <p class="font-bold">Multimédia</p>
+                  <p class="text-sm text-gray-600">MMI Navigation Plus, Apple CarPlay</p>
+                </div>
+              </div>
+              <div class="flex items-start">
+                <div class="feature-icon rounded-full flex items-center justify-center mr-3">
+                  <i class="fas fa-sun text-audi-accent"></i>
+                </div>
+                <div>
+                  <p class="font-bold">Confort</p>
+                  <p class="text-sm text-gray-600">Toit panoramique, 4 zones climatiques</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Technical Specifications -->
+        <div class="bg-white rounded-xl shadow-md p-6 mb-6">
+          <h2 class="text-2xl font-bold text-gray-900 mb-4">Caractéristiques Techniques</h2>
+          
+          <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-gray-200">
+              <tbody class="bg-white divide-y divide-gray-200">
+                <tr>
+                  <td class="px-4 py-3 whitespace-nowrap text-sm font-medium text-gray-900">Moteur</td>
+                  <td class="px-4 py-3 whitespace-nowrap text-sm text-gray-500">3.0 TFSI V6</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 whitespace-nowrap text-sm font-medium text-gray-900">Cylindrée</td>
+                  <td class="px-4 py-3 whitespace-nowrap text-sm text-gray-500">2 995 cm³</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 whitespace-nowrap text-sm font-medium text-gray-900">Puissance maxi</td>
+                  <td class="px-4 py-3 whitespace-nowrap text-sm text-gray-500">286 ch @ 5 000 tr/min</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 whitespace-nowrap text-sm font-medium text-gray-900">Couple maxi</td>
+                  <td class="px-4 py-3 whitespace-nowrap text-sm text-gray-500">450 Nm @ 1 370 tr/min</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 whitespace-nowrap text-sm font-medium text-gray-900">Vitesse maxi</td>
+                  <td class="px-4 py-3 whitespace-nowrap text-sm text-gray-500">250 km/h (limitée)</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 whitespace-nowrap text-sm font-medium text-gray-900">0-100 km/h</td>
+                  <td class="px-4 py-3 whitespace-nowrap text-sm text-gray-500">5.7 s</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 whitespace-nowrap text-sm font-medium text-gray-900">Norme Euro</td>
+                  <td class="px-4 py-3 whitespace-nowrap text-sm text-gray-500">Euro 6d</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Right Column -->
+      <div class="space-y-6">
+        <!-- Contact Card -->
+        <div class="bg-white rounded-xl shadow-md p-6">
+          <div class="flex items-center mb-4">
+            <div class="bg-audi-accent text-white p-3 rounded-full mr-3">
+              <i class="fas fa-user text-xl"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-lg">Contactez-nous</h3>
+              <p class="text-sm text-gray-600">Conseiller dédié</p>
+            </div>
+          </div>
+          
+          <div class="space-y-3">
+            <div class="flex items-center">
+              <i class="fas fa-phone-alt text-audi-accent mr-3"></i>
+              <span class="font-medium">+2250544979531</span>
+            </div>
+            <div class="flex items-center">
+              <i class="fas fa-envelope text-audi-accent mr-3"></i>
+              <span class="font-medium">sanogogodramane117@gmail.com</span>
+            </div>
+          </div>
+          
+          <button class="w-full bg-audi-accent text-white py-3 rounded-lg mt-4 font-medium hover:bg-opacity-90 transition">
+            <i class="fas fa-comment-dots mr-2"></i> Demande d'essai
+          </button>
+          
+          <button class="w-full border border-audi-accent text-audi-accent py-3 rounded-lg mt-2 font-medium hover:bg-gray-50 transition">
+            <i class="fas fa-file-invoice-dollar mr-2"></i> Demande de financement
+          </button>
+        </div>
+        
+        <!-- Financing Calculator -->
+        <div class="bg-white rounded-xl shadow-md p-6">
+          <h3 class="font-bold text-lg mb-4">Simulateur de financement</h3>
+          
+          <div class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Apport initial</label>
+              <div class="relative">
+                <input type="number" class="w-full border border-gray-300 rounded-lg px-4 py-2" placeholder="0 €">
+                <span class="absolute right-3 top-2.5 text-gray-500">€</span>
+              </div>
+            </div>
+            
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">Durée</label>
+              <select class="w-full border border-gray-300 rounded-lg px-4 py-2">
+                <option>36 mois</option>
+                <option>48 mois</option>
+                <option>60 mois</option>
+              </select>
+            </div>
+            
+           
+            
+            <button class="w-full bg-audi text-white py-3 rounded-lg font-medium hover:bg-opacity-90 transition">
+              <a href="inventaire.html" class="text-white hover:text-amber-400 transition duration-300"> Retour à Inventaire</a>
+            </button>
+          </div>
+        </div>
+        
+        <!-- Warranty Info -->
+        <div class="bg-white rounded-xl shadow-md p-6">
+          <div class="flex items-center mb-3">
+            <i class="fas fa-shield-alt text-audi-accent text-xl mr-3"></i>
+            <h3 class="font-bold text-lg">Garantie Premium</h3>
+          </div>
+          <p class="text-sm text-gray-600 mb-3">
+            Ce véhicule bénéficie de notre garantie Premium 24 mois sans limite de kilométrage.
+          </p>
+          <button class="text-audi-accent text-sm font-medium flex items-center hover:underline">
+            En savoir plus <i class="fas fa-chevron-right ml-1 text-xs"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Call to Action -->
+    <div class="bg-audi text-white rounded-xl shadow-md p-8 mt-8 text-center">
+      <h2 class="text-2xl font-bold mb-2">Intéressé par cette Audi A8 L ?</h2>
+      <p class="mb-6 max-w-2xl mx-auto">Prenez rendez-vous pour un essai sans engagement dans notre showroom parisien.</p>
+      <div class="flex flex-col sm:flex-row justify-center space-y-3 sm:space-y-0 sm:space-x-4">
+        <button class="bg-audi-accent text-white px-8 py-3 rounded-lg font-medium hover:bg-opacity-90 transition">
+          <i class="fas fa-calendar-check mr-2"></i> Réserver un essai
+        </button>
+        <button class="bg-white text-audi px-8 py-3 rounded-lg font-medium hover:bg-gray-100 transition">
+          <i class="fas fa-map-marker-alt mr-2"></i> Nous trouver
+        </button>
+      </div>
+    </div>
+  </main>
+  
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-white py-12">
+    <div class="container mx-auto px-6">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div>
+          <h3 class="text-lg font-bold mb-4">Audi Premium Selection</h3>
+          <p class="text-gray-400 text-sm">
+            Sélection de véhicules d'exception contrôlés et garantis par Audi.
+          </p>
+        </div>
+        <div>
+          <h4 class="font-bold mb-4">Services</h4>
+          <ul class="space-y-2">
+            <li><a href="#" class="text-gray-400 hover:text-white text-sm transition">Financement</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white text-sm transition">Garantie</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white text-sm transition">Entretien</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white text-sm transition">Reprise</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold mb-4">Contact</h4>
+          <ul class="space-y-2">
+            <li class="flex items-center text-gray-400 text-sm">
+              <i class="fas fa-map-marker-alt mr-2 text-xs"></i> Grand-Lahou , Côte d'Ivoire
+            </li>
+            <li class="flex items-center text-gray-400 text-sm">
+              <i class="fas fa-phone-alt mr-2 text-xs"></i>+225 0544979531
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold mb-4">Horaires</h4>
+          <ul class="space-y-2 text-gray-400 text-sm">
+            <li class="flex justify-between">
+              <span>Lun-Ven</span> <span>9h-19h</span>
+            </li>
+            <li class="flex justify-between">
+              <span>Samedi</span> <span>9h-18h</span>
+            </li>
+            <li class="flex justify-between">
+              <span>Dimanche</span> <span>Fermé</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-gray-800 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
+        <p class="text-gray-400 text-sm mb-4 md:mb-0">© 2023 Audi Premium Selection. Tous droits réservés.</p>
+        <div class="flex space-x-4">
+          <a href="#" class="text-gray-400 hover:text-white transition">
+            <i class="fab fa-facebook-f"></i>
+          </a>
+          <a href="#" class="text-gray-400 hover:text-white transition">
+            <i class="fab fa-instagram"></i>
+          </a>
+          <a href="#" class="text-gray-400 hover:text-white transition">
+            <i class="fab fa-twitter"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Action Button -->
+  <div class="fixed bottom-6 right-6">
+    <button class="bg-audi-accent text-white p-4 rounded-full shadow-lg hover:bg-opacity-90 transition transform hover:scale-105">
+      <i class="fas fa-comment-alt text-xl"></i>
+    </button>
+  </div>
+
+  <script>
+    // Simple image carousel functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      const thumbnails = document.querySelectorAll('.carousel-item img');
+      const mainImage = document.querySelector('.relative img');
+      
+      thumbnails.forEach(thumb => {
+        thumb.addEventListener('click', function() {
+          mainImage.src = this.src;
+        });
+      });
+      
+      // Simulate financing calculation
+      const calculateBtn = document.querySelector('.bg-audi');
+      calculateBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        alert('Calcul en cours... Nos conseillers vous contacteront avec une offre personnalisée.');
+      });
+    });
+  </script>
+</body>
+</html>

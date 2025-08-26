@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LuxeAuto - À propos</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    .hero-bg {
+      background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.4)), url('https://images.unsplash.com/photo-1494905998402-395d579af36f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+      background-size: cover;
+      background-position: center;
+    }
+    
+    .team-member:hover img {
+      transform: scale(1.05);
+    }
+    
+    .team-member img {
+      transition: transform 0.3s ease;
+    }
+    
+    .nav-link:hover {
+      color: #f59e0b;
+    }
+    
+    .nav-link.active {
+      color: #f59e0b;
+      border-bottom: 2px solid #f59e0b;
+    }
+    
+    .social-icon:hover {
+      transform: translateY(-3px);
+      color: #f59e0b;
+    }
+    
+    .social-icon {
+      transition: all 0.3s ease;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .animate-fade-in {
+      animation: fadeIn 0.8s ease forwards;
+    }
+  </style>
+</head>
+<body class="font-sans bg-gray-50">
+  <!-- Header -->
+  <header class="bg-gray-900 text-white shadow-lg sticky top-0 z-50">
+    <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+      <h1 class="text-2xl md:text-3xl font-bold text-amber-500">LuxeAuto</h1>
+      <nav class="hidden md:flex space-x-8">
+        <a href="index.html" class="nav-link">Accueil</a>
+        <a href="inventaire.html" class="nav-link">Inventaire</a>
+        <a href="services.html" class="nav-link">Services</a>
+        <a href="apropos.html" class="nav-link active">À propos</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+      <button class="md:hidden text-white focus:outline-none" id="mobile-menu-button">
+        <i class="fas fa-bars text-2xl"></i>
+      </button>
+    </div>
+    <!-- Mobile menu -->
+    <div class="md:hidden hidden bg-gray-800 px-4 py-2" id="mobile-menu">
+      <a href="index.html" class="block py-2 text-white hover:text-amber-400">Accueil</a>
+      <a href="inventaire.html" class="block py-2 text-white hover:text-amber-400">Inventaire</a>
+      <a href="services.html" class="block py-2 text-white hover:text-amber-400">Services</a>
+      <a href="apropos.html" class="block py-2 text-amber-400">À propos</a>
+      <a href="contact.html" class="block py-2 text-white hover:text-amber-400">Contact</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-bg h-64 md:h-96 flex items-center justify-center text-white">
+    <div class="text-center px-4 animate-fade-in">
+      <h2 class="text-3xl md:text-5xl font-bold mb-4">À propos de LuxeAuto</h2>
+      <p class="text-lg md:text-xl max-w-2xl mx-auto">Votre partenaire de confiance pour l'achat de voitures de luxe en Côte d'Ivoire.</p>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="container mx-auto px-4 py-16">
+    <div class="max-w-4xl mx-auto text-center mb-16">
+      <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-6">Qui sommes-nous ?</h2>
+      <p class="text-gray-600 text-lg leading-relaxed">
+        Fondée en 2020, <span class="font-bold text-amber-600">LuxeAuto</span> est une entreprise spécialisée dans la vente de voitures haut de gamme. 
+        Nous offrons une large sélection de modèles prestigieux tels que Mercedes, BMW, Audi, Porsche, Ferrari et plus encore. 
+        Notre mission est de rendre accessible le luxe automobile à nos clients, tout en leur garantissant un service premium.
+      </p>
+    </div>
+
+    <!-- Mission & Vision -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-20">
+      <div class="bg-white p-8 rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-300 text-center">
+        <div class="text-amber-500 text-4xl mb-4">
+          <i class="fas fa-bullseye"></i>
+        </div>
+        <h3 class="text-xl font-bold text-gray-800 mb-4">Notre Mission</h3>
+        <p class="text-gray-600">Offrir à chaque client une expérience d'achat unique, transparente et personnalisée, avec des véhicules de qualité supérieure.</p>
+      </div>
+      <div class="bg-white p-8 rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-300 text-center">
+        <div class="text-amber-500 text-4xl mb-4">
+          <i class="fas fa-eye"></i>
+        </div>
+        <h3 class="text-xl font-bold text-gray-800 mb-4">Notre Vision</h3>
+        <p class="text-gray-600">Devenir la référence en matière de vente de voitures de luxe en Afrique de l'Ouest, en associant performance, fiabilité et prestige.</p>
+      </div>
+      <div class="bg-white p-8 rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-300 text-center">
+        <div class="text-amber-500 text-4xl mb-4">
+          <i class="fas fa-handshake"></i>
+        </div>
+        <h3 class="text-xl font-bold text-gray-800 mb-4">Nos Valeurs</h3>
+        <p class="text-gray-600">Confiance, professionnalisme et engagement. Nous mettons la satisfaction de nos clients au cœur de nos priorités.</p>
+      </div>
+    </div>
+
+    <!-- Team Section -->
+    <div class="text-center mb-16">
+      <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-6">Notre Équipe</h2>
+      <p class="text-gray-600 max-w-2xl mx-auto mb-12">Une équipe de passionnés dédiée à votre satisfaction et à l'excellence automobile.</p>
+      
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-8">
+        <!-- Team Member 1 -->
+        <div class="team-member bg-white rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300">
+          <div class="overflow-hidden h-64">
+            <img src="imag/a1.jpg" alt="Directeur LuxeAuto" class="w-full h-full object-cover">
+          </div>
+          <div class="p-6">
+            <h4 class="text-xl font-bold text-gray-800 mb-1">Dramane Sanogo</h4>
+            <p class="text-amber-600 font-medium mb-3">Fondateur & Directeur</p>
+            <p class="text-gray-600 text-sm">Passionné par l'automobile de luxe, Dramane dirige LuxeAuto depuis sa création en 2010.</p>
+          </div>
+        </div>
+        
+        <!-- Team Member 2 -->
+        <div class="team-member bg-white rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300">
+          <div class="overflow-hidden h-64">
+            <img src="imag/a3.jpg" alt="Conseiller commercial" class="w-full h-full object-cover">
+          </div>
+          <div class="p-6">
+            <h4 class="text-xl font-bold text-gray-800 mb-1">Demsy Ouattara</h4>
+            <p class="text-amber-600 font-medium mb-3">Conseiller Commercial</p>
+            <p class="text-gray-600 text-sm">Expert en vente et en financement, il accompagne chaque client pour choisir le véhicule parfait.</p>
+          </div>
+        </div>
+        
+        <!-- Team Member 3 -->
+        <div class="team-member bg-white rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300">
+          <div class="overflow-hidden h-64">
+            <img src="imag/22.jpg" alt="Responsable Service Client" class="w-full h-full object-cover">
+          </div>
+          <div class="p-6">
+            <h4 class="text-xl font-bold text-gray-800 mb-1">Ouattara Mariam</h4>
+            <p class="text-amber-600 font-medium mb-3">Responsable Service Client</p>
+            <p class="text-gray-600 text-sm">Elle s'assure que chaque client bénéficie d'un suivi personnalisé et d'une expérience premium.</p>
+          </div>
+        </div>
+        
+        <!-- Team Member 4 -->
+        <div class="team-member bg-white rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300">
+          <div class="overflow-hidden h-64">
+            <img src="imag/a6.jpg" alt="Responsable Entretien" class="w-full h-full object-cover">
+          </div>
+          <div class="p-6">
+            <h4 class="text-xl font-bold text-gray-800 mb-1">Sanogo Ibrahim</h4>
+            <p class="text-amber-600 font-medium mb-3">Responsable Entretien</p>
+            <p class="text-gray-600 text-sm">Il supervise toutes les opérations de maintenance et garantit des véhicules toujours en parfait état.</p>
+          </div>
+        </div>
+        
+        <!-- Team Member 5 -->
+        <div class="team-member bg-white rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300">
+          <div class="overflow-hidden h-64">
+            <img src="imag/a5.jpg" alt="Marketing & Communication" class="w-full h-full object-cover">
+          </div>
+          <div class="p-6">
+            <h4 class="text-xl font-bold text-gray-800 mb-1">Djeneba Dao</h4>
+            <p class="text-amber-600 font-medium mb-3">Responsable Marketing</p>
+            <p class="text-gray-600 text-sm">Elle gère la communication et les relations avec les clients pour renforcer la présence de LuxeAuto.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="bg-gray-900 text-white py-16">
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+        <div class="p-6">
+          <div class="text-5xl font-bold text-amber-500 mb-2" id="clients-count">0</div>
+          <p class="text-gray-300">Clients satisfaits</p>
+        </div>
+        <div class="p-6">
+          <div class="text-5xl font-bold text-amber-500 mb-2" id="vehicles-count">0</div>
+          <p class="text-gray-300">Véhicules vendus</p>
+        </div>
+        <div class="p-6">
+          <div class="text-5xl font-bold text-amber-500 mb-2" id="years-count">0</div>
+          <p class="text-gray-300">Années d'expérience</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-800 text-white py-12">
+    <div class="container mx-auto px-4">
+      <div class="flex flex-col md:flex-row justify-between items-center">
+        <div class="mb-6 md:mb-0">
+          <h3 class="text-2xl font-bold text-amber-500 mb-2">LuxeAuto</h3>
+          <p class="text-gray-300">Votre excellence automobile en Côte d'Ivoire</p>
+        </div>
+        
+        <div class="flex space-x-6 mb-6 md:mb-0">
+          <a href="https://wa.me/2250544979531?text=Bonjour%20LuxeAuto%2C%20je%20suis%20int%C3%A9ress%C3%A9%28e%29%20par%20l%E2%80%99achat%20d%E2%80%99une%20voiture%20de%20luxe.%20Pourriez-vous%20m%E2%80%99accompagner%20dans%20le%20choix%20et%20la%20commande%20d%E2%80%99un%20mod%C3%A8le%20%3F" 
+           class="social-icon bg-green-500 hover:bg-green-600 w-12 h-12 rounded-full flex items-center justify-center text-white text-xl">
+          <i class="fab fa-whatsapp"></i>
+        </a>
+           <a href="https://t.me/+2250544979531/url?url=https://luxeauto.com&text=Bonjour%20LuxeAuto%2C%20je%20suis%20int%C3%A9ress%C3%A9%28e%29%20par%20l%E2%80%99achat%20d%E2%80%99une%20voiture%20de%20luxe.%20Pourriez-vous%20m%E2%80%99accompagner%20dans%20le%20choix%20et%20la%20commande%20d%E2%80%99un%20mod%C3%A8le%20%3F" 
+     target="_blank"
+     class="social-icon text-gray-400 hover:text-blue-400">
+    <i class="fab fa-telegram text-xl"></i>
+  </a>
+          <a href="https://instagram.com/dramanesanogo56" target="_blank" class="social-icon text-white hover:text-amber-500 text-xl">
+            <i class="fab fa-instagram"></i>
+          </a>
+          <a href="https://facebook.com/Dramane Sanogo" target="_blank" class="social-icon text-white hover:text-amber-500 text-xl">
+            <i class="fab fa-facebook"></i>
+          </a>
+          <a href="https://x.com/@dramane7606" target="_blank" class="social-icon text-white hover:text-amber-500 text-xl">
+            <i class="fab fa-x-twitter"></i>
+          </a>
+        </div>
+      </div>
+      
+      <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+        <p>&copy; 2025 LuxeAuto - Tous droits réservés</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    document.getElementById('mobile-menu-button').addEventListener('click', function() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    });
+
+    // Animate stats counters
+    function animateCounter(elementId, target, duration = 2000) {
+      const element = document.getElementById(elementId);
+      const start = 0;
+      const increment = target / (duration / 16);
+      let current = start;
+      
+      const timer = setInterval(() => {
+        current += increment;
+        if (current >= target) {
+          clearInterval(timer);
+          current = target;
+        }
+        element.textContent = Math.floor(current);
+      }, 16);
+    }
+
+    // Intersection Observer for animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateCounter('clients-count', 5020);
+          animateCounter('vehicles-count', 5028);
+          animateCounter('years-count', 15);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    const statsSection = document.querySelector('section.bg-gray-900');
+    if (statsSection) {
+      observer.observe(statsSection);
+    }
+
+    // Add fade-in animation to elements when they come into view
+    const fadeElements = document.querySelectorAll('.animate-fade-in');
+    const fadeObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = 1;
+          entry.target.style.transform = 'translateY(0)';
+          fadeObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    fadeElements.forEach(el => {
+      el.style.opacity = 0;
+      el.style.transform = 'translateY(20px)';
+      fadeObserver.observe(el);
+    });
+  </script>
+</body>
+</html>

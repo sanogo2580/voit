@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mercedes Classe S - LuxeAuto</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap');
+    
+    body {
+      font-family: 'Montserrat', sans-serif;
+      scroll-behavior: smooth;
+    }
+    
+    .car-image {
+      transition: transform 0.3s ease;
+    }
+    
+    .car-image:hover {
+      transform: scale(1.02);
+    }
+    
+    .social-icon {
+      transition: all 0.3s ease;
+    }
+    
+    .social-icon:hover {
+      transform: translateY(-3px);
+    }
+    
+    .price-tag {
+      animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+    
+    .feature-icon {
+      background: linear-gradient(135deg, #111827 0%, #374151 100%);
+    }
+  </style>
+</head>
+<body class="bg-gray-50">
+  <!-- Header -->
+  <header class="bg-gray-900 text-white shadow-lg sticky top-0 z-50">
+    <div class="container mx-auto px-4 py-4 flex flex-col md:flex-row justify-between items-center">
+      <div class="flex items-center mb-4 md:mb-0">
+        <i class="fas fa-car text-2xl text-amber-500 mr-2"></i>
+        <h1 class="text-2xl font-bold">Luxe<span class="text-amber-500">Auto</span></h1>
+      </div>
+      <nav class="flex flex-wrap justify-center gap-4 md:gap-6">
+        <a href="index.html" class="hover:text-amber-400 transition">Accueil</a>
+        <a href="inventaire.html" class="text-amber-400 font-medium">Inventaire</a>
+        <a href="services.html" class="hover:text-amber-400 transition">Services</a>
+        <a href="apropos.html" class="hover:text-amber-400 transition">À propos</a>
+        <a href="contact.html" class="hover:text-amber-400 transition">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container mx-auto px-4 py-8">
+
+    <!-- Car Title -->
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-8">
+      <div>
+        <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-2">Mercedes-Benz Classe S 2024</h2>
+        <p class="text-gray-600">L'expression ultime du luxe automobile</p>
+      </div>
+      <div class="price-tag mt-4 md:mt-0 bg-gradient-to-r from-gray-900 to-gray-700 text-white px-6 py-3 rounded-lg shadow-lg">
+        <span class="block text-xs">Prix spécial</span>
+        <span class="text-2xl font-bold">95 000 €</span>
+      </div>
+    </div>
+
+    <!-- Car Details Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+      <!-- Car Images -->
+      <div class="space-y-4">
+        <div class="car-image bg-white p-4 rounded-xl shadow-lg overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" 
+               alt="Mercedes Classe S" class="w-full h-auto rounded-lg">
+        </div>
+        <div class="grid grid-cols-3 gap-3">
+          <div class="car-image bg-white p-2 rounded-lg shadow-md overflow-hidden cursor-pointer">
+            <img src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" 
+                 alt="Mercedes intérieur" class="w-full h-24 object-cover rounded-md">
+          </div>
+          <div class="car-image bg-white p-2 rounded-lg shadow-md overflow-hidden cursor-pointer">
+            <img src="https://images.unsplash.com/photo-1616788494707-ec28f08fe05e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" 
+                 alt="Mercedes tableau de bord" class="w-full h-24 object-cover rounded-md">
+          </div>
+          <div class="car-image bg-white p-2 rounded-lg shadow-md overflow-hidden cursor-pointer">
+            <img src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" 
+                 alt="Mercedes sièges" class="w-full h-24 object-cover rounded-md">
+          </div>
+        </div>
+      </div>
+
+      <!-- Car Info -->
+      <div class="bg-white rounded-xl shadow-lg p-6">
+        <div class="mb-6">
+          <h3 class="text-xl font-bold text-gray-900 mb-4">Description du véhicule</h3>
+          <p class="text-gray-700 leading-relaxed">
+            La Mercedes-Benz Classe S 2024 redéfinit le luxe automobile avec son design élégant, 
+            sa technologie de pointe et son confort inégalé. Ce modèle hybride allie performance 
+            et efficacité énergétique, offrant une expérience de conduite exceptionnelle.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4 mb-6">
+          <div class="flex items-center">
+            <div class="feature-icon w-10 h-10 rounded-full flex items-center justify-center text-white mr-3">
+              <i class="fas fa-tachometer-alt"></i>
+            </div>
+            <div>
+              <p class="text-xs text-gray-500">Kilométrage</p>
+              <p class="font-medium">8,200 km</p>
+            </div>
+          </div>
+          <div class="flex items-center">
+            <div class="feature-icon w-10 h-10 rounded-full flex items-center justify-center text-white mr-3">
+              <i class="fas fa-gas-pump"></i>
+            </div>
+            <div>
+              <p class="text-xs text-gray-500">Carburant</p>
+              <p class="font-medium">Hybride</p>
+            </div>
+          </div>
+          <div class="flex items-center">
+            <div class="feature-icon w-10 h-10 rounded-full flex items-center justify-center text-white mr-3">
+              <i class="fas fa-calendar-alt"></i>
+            </div>
+            <div>
+              <p class="text-xs text-gray-500">Année</p>
+              <p class="font-medium">2024</p>
+            </div>
+          </div>
+          <div class="flex items-center">
+            <div class="feature-icon w-10 h-10 rounded-full flex items-center justify-center text-white mr-3">
+              <i class="fas fa-palette"></i>
+            </div>
+            <div>
+              <p class="text-xs text-gray-500">Couleur</p>
+              <p class="font-medium">Noir</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mb-6">
+          <h3 class="text-xl font-bold text-gray-900 mb-4">Équipements principaux</h3>
+          <ul class="grid grid-cols-1 md:grid-cols-2 gap-2">
+            <li class="flex items-center"><i class="fas fa-check-circle text-amber-500 mr-2"></i> Intérieur cuir Nappa</li>
+            <li class="flex items-center"><i class="fas fa-check-circle text-amber-500 mr-2"></i> Système audio Burmester®</li>
+            <li class="flex items-center"><i class="fas fa-check-circle text-amber-500 mr-2"></i> Navigation MBUX</li>
+            <li class="flex items-center"><i class="fas fa-check-circle text-amber-500 mr-2"></i> Sièges massants</li>
+            <li class="flex items-center"><i class="fas fa-check-circle text-amber-500 mr-2"></i> Toit panoramique</li>
+            <li class="flex items-center"><i class="fas fa-check-circle text-amber-500 mr-2"></i> Sièges ventilés</li>
+            <li class="flex items-center"><i class="fas fa-check-circle text-amber-500 mr-2"></i> Caméra 360°</li>
+            <li class="flex items-center"><i class="fas fa-check-circle text-amber-500 mr-2"></i> Régulateur adaptatif</li>
+          </ul>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-4">
+          <button onclick="window.location.href='inventaire.html'" 
+                  class="flex-1 flex items-center justify-center bg-gray-800 hover:bg-gray-900 text-white px-6 py-3 rounded-lg transition duration-300">
+            <i class="fas fa-arrow-left mr-2"></i> Retour à l'inventaire
+          </button>
+         
+        </div>
+      </div>
+    </div>
+
+    <!-- Technical Specifications -->
+    <div class="bg-white rounded-xl shadow-lg p-6 mb-12">
+      <h3 class="text-2xl font-bold text-gray-900 mb-6">Caractéristiques techniques</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div>
+          <h4 class="font-semibold text-gray-800 mb-3 border-b pb-2">Moteur</h4>
+          <ul class="space-y-2">
+            <li class="flex justify-between"><span class="text-gray-600">Cylindrée</span><span class="font-medium">2,999 cc</span></li>
+            <li class="flex justify-between"><span class="text-gray-600">Puissance</span><span class="font-medium">367 ch</span></li>
+            <li class="flex justify-between"><span class="text-gray-600">Couple</span><span class="font-medium">500 Nm</span></li>
+            <li class="flex justify-between"><span class="text-gray-600">Transmission</span><span class="font-medium">9G-Tronic</span></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-semibold text-gray-800 mb-3 border-b pb-2">Performances</h4>
+          <ul class="space-y-2">
+            <li class="flex justify-between"><span class="text-gray-600">0-100 km/h</span><span class="font-medium">5.1 s</span></li>
+            <li class="flex justify-between"><span class="text-gray-600">Vitesse max</span><span class="font-medium">250 km/h</span></li>
+            <li class="flex justify-between"><span class="text-gray-600">Consommation</span><span class="font-medium">6.4 L/100km</span></li>
+            <li class="flex justify-between"><span class="text-gray-600">Émissions CO2</span><span class="font-medium">147 g/km</span></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-semibold text-gray-800 mb-3 border-b pb-2">Dimensions</h4>
+          <ul class="space-y-2">
+            <li class="flex justify-between"><span class="text-gray-600">Longueur</span><span class="font-medium">5,179 mm</span></li>
+            <li class="flex justify-between"><span class="text-gray-600">Largeur</span><span class="font-medium">1,954 mm</span></li>
+            <li class="flex justify-between"><span class="text-gray-600">Hauteur</span><span class="font-medium">1,503 mm</span></li>
+            <li class="flex justify-between"><span class="text-gray-600">Poids</span><span class="font-medium">2,095 kg</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Call to Action -->
+    <div class="bg-gradient-to-r from-gray-900 to-gray-800 text-white rounded-xl p-8 text-center mb-12">
+      <h3 class="text-2xl md:text-3xl font-bold mb-4">Intéressé par ce véhicule ?</h3>
+      <p class="mb-6 max-w-2xl mx-auto">Contactez-nous dès maintenant pour une visite ou un essai routier.</p>
+      <div class="flex flex-col sm:flex-row justify-center gap-4">
+        <button class="bg-amber-500 hover:bg-amber-600 text-white px-8 py-3 rounded-lg transition duration-300 font-medium">
+          <i class="fas fa-phone-alt mr-2"></i> +225 0544979531
+        </button>
+        
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-white py-12">
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+        <div>
+          <div class="flex items-center mb-4">
+            <i class="fas fa-car text-2xl text-amber-500 mr-2"></i>
+            <h4 class="text-xl font-bold">Luxe<span class="text-amber-500">Auto</span></h4>
+          </div>
+          <p class="text-gray-400">Votre concessionnaire de véhicules haut de gamme depuis 2010.</p>
+        </div>
+     
+        <div>
+          <h5 class="text-lg font-semibold mb-4">Contact</h5>
+          <ul class="space-y-2 text-gray-400">
+            <li class="flex items-start">
+              <i class="fas fa-map-marker-alt mt-1 mr-3 text-amber-500"></i>
+              <span>Grand-Lahou, Côte d'ivoire</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fas fa-phone-alt mr-3 text-amber-500"></i>
+              <span>+2250544979531</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fas fa-envelope mr-3 text-amber-500"></i>
+              <span>sanogogodramane117@gmail.com</span>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h5 class="text-lg font-semibold mb-4">Horaires</h5>
+          <ul class="space-y-2 text-gray-400">
+            <li class="flex justify-between"><span>Lundi - Vendredi</span><span>9h - 19h</span></li>
+            <li class="flex justify-between"><span>Samedi</span><span>10h - 18h</span></li>
+            <li class="flex justify-between"><span>Dimanche</span><span>Fermé</span></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="pt-8 border-t border-gray-800 flex flex-col md:flex-row justify-between items-center">
+        <p class="text-gray-400 mb-4 md:mb-0">&copy; 2025 LuxeAuto. Tous droits réservés.</p>
+        <div class="flex space-x-4">
+          <a href="https://wa.me/2250584688465" target="_blank" class="social-icon bg-gray-800 hover:bg-gray-700 w-10 h-10 rounded-full flex items-center justify-center text-white">
+            <i class="fab fa-whatsapp"></i>
+          </a>
+          <a href="https://t.me/votretelegram" target="_blank" class="social-icon bg-gray-800 hover:bg-gray-700 w-10 h-10 rounded-full flex items-center justify-center text-white">
+            <i class="fab fa-telegram"></i>
+          </a>
+          <a href="https://instagram.com/votrecompte" target="_blank" class="social-icon bg-gray-800 hover:bg-gray-700 w-10 h-10 rounded-full flex items-center justify-center text-white">
+            <i class="fab fa-instagram"></i>
+          </a>
+          <a href="https://facebook.com/votrepage" target="_blank" class="social-icon bg-gray-800 hover:bg-gray-700 w-10 h-10 rounded-full flex items-center justify-center text-white">
+            <i class="fab fa-facebook-f"></i>
+          </a>
+          <a href="https://x.com/votrecompte" target="_blank" class="social-icon bg-gray-800 hover:bg-gray-700 w-10 h-10 rounded-full flex items-center justify-center text-white">
+            <i class="fab fa-x-twitter"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Simple script to handle image gallery
+    document.addEventListener('DOMContentLoaded', function() {
+      const thumbnails = document.querySelectorAll('.car-image:not(:first-child)');
+      const mainImage = document.querySelector('.car-image:first-child img');
+      
+      thumbnails.forEach(thumb => {
+        thumb.addEventListener('click', function() {
+          const imgSrc = this.querySelector('img').src;
+          mainImage.src = imgSrc;
+          
+          // Add active class to clicked thumbnail
+          thumbnails.forEach(t => t.classList.remove('ring-2', 'ring-amber-500'));
+          this.classList.add('ring-2', 'ring-amber-500');
+        });
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inventaire - LuxeAuto</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://kit.fontawesome.com/a2d9d6a05f.js" crossorigin="anonymous"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'luxe-gold': '#D4AF37',
+            'luxe-black': '#1A1A1A',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .car-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+    .car-card {
+      transition: all 0.3s ease;
+    }
+    .price-tag {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background-color: rgba(212, 175, 55, 0.9);
+      color: white;
+      padding: 5px 10px;
+      border-radius: 4px;
+      font-weight: bold;
+    }
+    .filter-btn.active {
+      background-color: #D4AF37;
+      color: white;
+    }
+    .car-image {
+      height: 200px;
+      object-fit: cover;
+      width: 100%;
+    }
+    @media (min-width: 768px) {
+      .car-image {
+        height: 250px;
+      }
+    }
+  </style>
+</head>
+<body class="bg-gray-100 font-sans">
+
+  <!-- Navigation Bar -->
+  <header class="bg-luxe-black text-white shadow-lg sticky top-0 z-50">
+    <div class="container mx-auto px-4 py-3">
+      <div class="flex justify-between items-center">
+        <div class="flex items-center space-x-2">
+          <i class="fas fa-car text-luxe-gold text-2xl"></i>
+          <h1 class="text-2xl font-bold text-luxe-gold">LuxeAuto</h1>
+        </div>
+        
+        <!-- Mobile menu button -->
+        <button id="mobile-menu-button" class="md:hidden text-white focus:outline-none">
+          <i class="fas fa-bars text-xl"></i>
+        </button>
+        
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:block">
+          <ul class="flex space-x-8">
+            <li><a href="index.html" class="hover:text-luxe-gold transition">Accueil</a></li>
+            <li><a href="inventaire.html" class="text-luxe-gold font-semibold">Inventaire</a></li>
+            <li><a href="services.html" class="hover:text-luxe-gold transition">Services</a></li>
+            <li><a href="apropos.html" class="hover:text-luxe-gold transition">À propos</a></li>
+            <li><a href="contact.html" class="hover:text-luxe-gold transition">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+      
+      <!-- Mobile Navigation -->
+      <div id="mobile-menu" class="hidden md:hidden mt-4 pb-2">
+        <ul class="space-y-3">
+          <li><a href="index.html" class="block hover:text-luxe-gold transition">Accueil</a></li>
+          <li><a href="inventaire.html" class="block text-luxe-gold font-semibold">Inventaire</a></li>
+          <li><a href="services.html" class="block hover:text-luxe-gold transition">Services</a></li>
+          <li><a href="apropos.html" class="block hover:text-luxe-gold transition">À propos</a></li>
+          <li><a href="contact.html" class="block hover:text-luxe-gold transition">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="bg-gradient-to-r from-luxe-black to-gray-900 text-white py-16">
+    <div class="container mx-auto px-4 text-center">
+      <h1 class="text-4xl md:text-5xl font-bold mb-4">Notre Collection Exclusive</h1>
+      <p class="text-xl md:text-2xl mb-8 max-w-3xl mx-auto">Découvrez notre sélection de véhicules haut de gamme soigneusement sélectionnés</p>
+      <div class="flex justify-center">
+        <a href="#inventory" class="bg-luxe-gold hover:bg-yellow-600 text-luxe-black font-bold py-3 px-8 rounded-full transition duration-300 transform hover:scale-105">
+          Explorer l'inventaire
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filter Section -->
+  <section class="py-8 bg-white shadow-sm">
+    <div class="container mx-auto px-4">
+      <div class="flex flex-col md:flex-row justify-between items-center">
+        <h2 class="text-2xl font-bold text-gray-800 mb-4 md:mb-0">Filtrer par :</h2>
+        <div class="flex flex-wrap gap-2">
+          <button class="filter-btn px-4 py-2 rounded-full border border-gray-300 hover:bg-luxe-gold hover:text-white transition" data-filter="all">
+            Tous
+          </button>
+          <button class="filter-btn px-4 py-2 rounded-full border border-gray-300 hover:bg-luxe-gold hover:text-white transition" data-filter="sedan">
+            Berlines
+          </button>
+          <button class="filter-btn px-4 py-2 rounded-full border border-gray-300 hover:bg-luxe-gold hover:text-white transition" data-filter="suv">
+            SUV
+          </button>
+          <button class="filter-btn px-4 py-2 rounded-full border border-gray-300 hover:bg-luxe-gold hover:text-white transition" data-filter="sport">
+            Sportives
+          </button>
+          <button class="filter-btn px-4 py-2 rounded-full border border-gray-300 hover:bg-luxe-gold hover:text-white transition" data-filter="electric">
+            Électrique
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Inventory Section -->
+  <section id="inventory" class="py-16 bg-gray-50">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl font-bold text-gray-800 mb-2">Nos véhicules d'exception</h2>
+        <p class="text-gray-600 max-w-2xl mx-auto">Chaque véhicule est inspecté et certifié pour garantir la plus haute qualité</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+        <!-- Car 1 -->
+        <div class="car-card bg-white rounded-xl shadow-md overflow-hidden relative" data-category="sedan">
+          <div class="relative">
+            <img src="https://cdn.pixabay.com/photo/2012/11/02/13/02/car-63930_1280.jpg" alt="Audi A8" class="car-image">
+            <span class="price-tag">78 500 €</span>
+            <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent h-20"></div>
+          </div>
+          <div class="p-6">
+            <div class="flex justify-between items-start mb-2">
+              <h3 class="text-xl font-bold">Audi A8 L</h3>
+              <span class="bg-gray-100 text-gray-800 text-xs px-2 py-1 rounded">2023</span>
+            </div>
+            <div class="flex items-center text-gray-600 mb-3">
+              <i class="fas fa-gas-pump mr-2"></i>
+              <span class="mr-4">Diesel</span>
+              <i class="fas fa-tachometer-alt mr-2"></i>
+              <span>15,000 km</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <div class="flex">
+                <i class="fas fa-user-friends text-gray-500 mr-1"></i>
+                <span class="text-sm text-gray-500">5 places</span>
+              </div>
+              <button onclick="showCarDetails('audi')" class="bg-luxe-gold hover:bg-yellow-600 text-white px-4 py-2 rounded-lg transition flex items-center">
+                <span>Détails</span>
+                <i class="fas fa-chevron-right ml-2 text-sm"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Car 2 -->
+        <div class="car-card bg-white rounded-xl shadow-md overflow-hidden relative" data-category="sedan">
+          <div class="relative">
+            <img src="imag/8.jpg" alt="Limousine V58A" class="car-image">
+            <span class="price-tag">85 000 €</span>
+            <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent h-20"></div>
+          </div>
+          <div class="p-6">
+            <div class="flex justify-between items-start mb-2">
+              <h3 class="text-xl font-bold">Limousine V58A</h3>
+              <span class="bg-gray-100 text-gray-800 text-xs px-2 py-1 rounded">2023</span>
+            </div>
+            <div class="flex items-center text-gray-600 mb-3">
+              <i class="fas fa-gas-pump mr-2"></i>
+              <span class="mr-4">Essence</span>
+              <i class="fas fa-tachometer-alt mr-2"></i>
+              <span>12,000 km</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <div class="flex">
+                <i class="fas fa-user-friends text-gray-500 mr-1"></i>
+                <span class="text-sm text-gray-500">5 places</span>
+              </div>
+              <button onclick="showCarDetails('limousine')" class="bg-luxe-gold hover:bg-yellow-600 text-white px-4 py-2 rounded-lg transition flex items-center">
+                <span>Détails</span>
+                <i class="fas fa-chevron-right ml-2 text-sm"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Car 3 -->
+        <div class="car-card bg-white rounded-xl shadow-md overflow-hidden relative" data-category="sedan">
+          <div class="relative">
+            <img src="https://cdn.pixabay.com/photo/2015/01/19/13/51/car-604019_1280.jpg" alt="Mercedes Classe S" class="car-image">
+            <span class="price-tag">92 000 €</span>
+            <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent h-20"></div>
+          </div>
+          <div class="p-6">
+            <div class="flex justify-between items-start mb-2">
+              <h3 class="text-xl font-bold">Mercedes Classe S</h3>
+              <span class="bg-gray-100 text-gray-800 text-xs px-2 py-1 rounded">2022</span>
+            </div>
+            <div class="flex items-center text-gray-600 mb-3">
+              <i class="fas fa-gas-pump mr-2"></i>
+              <span class="mr-4">Hybride</span>
+              <i class="fas fa-tachometer-alt mr-2"></i>
+              <span>20,000 km</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <div class="flex">
+                <i class="fas fa-user-friends text-gray-500 mr-1"></i>
+                <span class="text-sm text-gray-500">5 places</span>
+              </div>
+              <button onclick="showCarDetails('mercedes')" class="bg-luxe-gold hover:bg-yellow-600 text-white px-4 py-2 rounded-lg transition flex items-center">
+                <span>Détails</span>
+                <i class="fas fa-chevron-right ml-2 text-sm"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Car 4 -->
+        <div class="car-card bg-white rounded-xl shadow-md overflow-hidden relative" data-category="sport">
+          <div class="relative">
+            <img src="imag/7.jpg" alt="Porsche Panamera" class="car-image">
+            <span class="price-tag">99 000 €</span>
+            <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent h-20"></div>
+          </div>
+          <div class="p-6">
+            <div class="flex justify-between items-start mb-2">
+              <h3 class="text-xl font-bold">Porsche Panamera</h3>
+              <span class="bg-gray-100 text-gray-800 text-xs px-2 py-1 rounded">2023</span>
+            </div>
+            <div class="flex items-center text-gray-600 mb-3">
+              <i class="fas fa-gas-pump mr-2"></i>
+              <span class="mr-4">Essence</span>
+              <i class="fas fa-tachometer-alt mr-2"></i>
+              <span>5,000 km</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <div class="flex">
+                <i class="fas fa-user-friends text-gray-500 mr-1"></i>
+                <span class="text-sm text-gray-500">4 places</span>
+              </div>
+              <button onclick="showCarDetails('porsche')" class="bg-luxe-gold hover:bg-yellow-600 text-white px-4 py-2 rounded-lg transition flex items-center">
+                <span>Détails</span>
+                <i class="fas fa-chevron-right ml-2 text-sm"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Car 5 -->
+        <div class="car-card bg-white rounded-xl shadow-md overflow-hidden relative" data-category="sport">
+          <div class="relative">
+            <img src="imag/10a.jpg" alt="Lamborghini Huracan" class="car-image">
+            <span class="price-tag">220 000 €</span>
+            <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent h-20"></div>
+          </div>
+          <div class="p-6">
+            <div class="flex justify-between items-start mb-2">
+              <h3 class="text-xl font-bold">Lamborghini Huracán</h3>
+              <span class="bg-gray-100 text-gray-800 text-xs px-2 py-1 rounded">2022</span>
+            </div>
+            <div class="flex items-center text-gray-600 mb-3">
+              <i class="fas fa-gas-pump mr-2"></i>
+              <span class="mr-4">Essence</span>
+              <i class="fas fa-tachometer-alt mr-2"></i>
+              <span>8,000 km</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <div class="flex">
+                <i class="fas fa-user-friends text-gray-500 mr-1"></i>
+                <span class="text-sm text-gray-500">2 places</span>
+              </div>
+              <button onclick="showCarDetails('lamborghini')" class="bg-luxe-gold hover:bg-yellow-600 text-white px-4 py-2 rounded-lg transition flex items-center">
+                <span>Détails</span>
+                <i class="fas fa-chevron-right ml-2 text-sm"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Car 6 -->
+        <div class="car-card bg-white rounded-xl shadow-md overflow-hidden relative" data-category="sport">
+          <div class="relative">
+            <img src="imag/4.jpg" alt="Ferrari 812" class="car-image">
+            <span class="price-tag">340 000 €</span>
+            <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent h-20"></div>
+          </div>
+          <div class="p-6">
+            <div class="flex justify-between items-start mb-2">
+              <h3 class="text-xl font-bold">Ferrari 812 Superfast</h3>
+              <span class="bg-gray-100 text-gray-800 text-xs px-2 py-1 rounded">2023</span>
+            </div>
+            <div class="flex items-center text-gray-600 mb-3">
+              <i class="fas fa-gas-pump mr-2"></i>
+              <span class="mr-4">Essence</span>
+              <i class="fas fa-tachometer-alt mr-2"></i>
+              <span>4,000 km</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <div class="flex">
+                <i class="fas fa-user-friends text-gray-500 mr-1"></i>
+                <span class="text-sm text-gray-500">2 places</span>
+              </div>
+              <button onclick="showCarDetails('ferrari')" class="bg-luxe-gold hover:bg-yellow-600 text-white px-4 py-2 rounded-lg transition flex items-center">
+                <span>Détails</span>
+                <i class="fas fa-chevron-right ml-2 text-sm"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Car 7 -->
+        <div class="car-card bg-white rounded-xl shadow-md overflow-hidden relative" data-category="sedan">
+          <div class="relative">
+            <img src="imag/1.jpg" alt="Rolls Royce" class="car-image">
+            <span class="price-tag">12 000 000€</span>
+            <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent h-20"></div>
+          </div>
+          <div class="p-6">
+            <div class="flex justify-between items-start mb-2">
+              <h3 class="text-xl font-bold">Rolls Royce Phantom</h3>
+              <span class="bg-gray-100 text-gray-800 text-xs px-2 py-1 rounded">2022</span>
+            </div>
+            <div class="flex items-center text-gray-600 mb-3">
+              <i class="fas fa-gas-pump mr-2"></i>
+              <span class="mr-4">Essence</span>
+              <i class="fas fa-tachometer-alt mr-2"></i>
+              <span>10,000 km</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <div class="flex">
+                <i class="fas fa-user-friends text-gray-500 mr-1"></i>
+                <span class="text-sm text-gray-500">5 places</span>
+              </div>
+              <button onclick="showCarDetails('rollsroyce')" class="bg-luxe-gold hover:bg-yellow-600 text-white px-4 py-2 rounded-lg transition flex items-center">
+                <span>Détails</span>
+                <i class="fas fa-chevron-right ml-2 text-sm"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Car 8 -->
+        <div class="car-card bg-white rounded-xl shadow-md overflow-hidden relative" data-category="sedan">
+          <div class="relative">
+            <img src="imag/3.jpg" alt="Maserati" class="car-image">
+            <span class="price-tag">95 000 €</span>
+            <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent h-20"></div>
+          </div>
+          <div class="p-6">
+            <div class="flex justify-between items-start mb-2">
+              <h3 class="text-xl font-bold">Maserati Quattroporte</h3>
+              <span class="bg-gray-100 text-gray-800 text-xs px-2 py-1 rounded">2021</span>
+            </div>
+            <div class="flex items-center text-gray-600 mb-3">
+              <i class="fas fa-gas-pump mr-2"></i>
+              <span class="mr-4">Diesel</span>
+              <i class="fas fa-tachometer-alt mr-2"></i>
+              <span>30,000 km</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <div class="flex">
+                <i class="fas fa-user-friends text-gray-500 mr-1"></i>
+                <span class="text-sm text-gray-500">5 places</span>
+              </div>
+              <button onclick="showCarDetails('maserati')" class="bg-luxe-gold hover:bg-yellow-600 text-white px-4 py-2 rounded-lg transition flex items-center">
+                <span>Détails</span>
+                <i class="fas fa-chevron-right ml-2 text-sm"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Car 9 -->
+        <div class="car-card bg-white rounded-xl shadow-md overflow-hidden relative" data-category="sport">
+          <div class="relative">
+            <img src="imag/5.jpg" alt="Bentley GT" class="car-image">
+            <span class="price-tag">280 000 €</span>
+            <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent h-20"></div>
+          </div>
+          <div class="p-6">
+            <div class="flex justify-between items-start mb-2">
+              <h3 class="text-xl font-bold">Bentley Continental GT</h3>
+              <span class="bg-gray-100 text-gray-800 text-xs px-2 py-1 rounded">2022</span>
+            </div>
+            <div class="flex items-center text-gray-600 mb-3">
+              <i class="fas fa-gas-pump mr-2"></i>
+              <span class="mr-4">Essence</span>
+              <i class="fas fa-tachometer-alt mr-2"></i>
+              <span>9,000 km</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <div class="flex">
+                <i class="fas fa-user-friends text-gray-500 mr-1"></i>
+                <span class="text-sm text-gray-500">4 places</span>
+              </div>
+              <button onclick="showCarDetails('bentley')" class="bg-luxe-gold hover:bg-yellow-600 text-white px-4 py-2 rounded-lg transition flex items-center">
+                <span>Détails</span>
+                <i class="fas fa-chevron-right ml-2 text-sm"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Car 10 -->
+        <div class="car-card bg-white rounded-xl shadow-md overflow-hidden relative" data-category="electric">
+          <div class="relative">
+            <img src="imag/images (2).jpeg" alt="Tesla Model S" class="car-image">
+            <span class="price-tag">130 000 €</span>
+            <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent h-20"></div>
+          </div>
+          <div class="p-6">
+            <div class="flex justify-between items-start mb-2">
+              <h3 class="text-xl font-bold">Tesla Model S Plaid</h3>
+              <span class="bg-gray-100 text-gray-800 text-xs px-2 py-1 rounded">2023</span>
+            </div>
+            <div class="flex items-center text-gray-600 mb-3">
+              <i class="fas fa-bolt mr-2"></i>
+              <span class="mr-4">100% électrique</span>
+              <i class="fas fa-tachometer-alt mr-2"></i>
+              <span>3,000 km</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <div class="flex">
+                <i class="fas fa-user-friends text-gray-500 mr-1"></i>
+                <span class="text-sm text-gray-500">5 places</span>
+              </div>
+              <button onclick="showCarDetails('tesla')" class="bg-luxe-gold hover:bg-yellow-600 text-white px-4 py-2 rounded-lg transition flex items-center">
+                <span>Détails</span>
+                <i class="fas fa-chevron-right ml-2 text-sm"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pagination -->
+      <div class="flex justify-center mt-12">
+        <nav class="flex items-center space-x-2">
+          <button class="px-4 py-2 border rounded-lg hover:bg-luxe-gold hover:text-white transition">
+            <i class="fas fa-chevron-left"></i>
+          </button>
+          <button class="px-4 py-2 border rounded-lg bg-luxe-gold text-white">1</button>
+          <button class="px-4 py-2 border rounded-lg hover:bg-luxe-gold hover:text-white transition">2</button>
+          <button class="px-4 py-2 border rounded-lg hover:bg-luxe-gold hover:text-white transition">3</button>
+          <button class="px-4 py-2 border rounded-lg hover:bg-luxe-gold hover:text-white transition">
+            <i class="fas fa-chevron-right"></i>
+          </button>
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="py-16 bg-luxe-black text-white">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl font-bold text-center mb-12">Nos clients témoignent</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="bg-gray-800 p-6 rounded-lg">
+          <div class="flex items-center mb-4">
+            <div class="w-12 h-12 rounded-full bg-luxe-gold flex items-center justify-center text-xl font-bold mr-4">J</div>
+            <div>
+              <h4 class="font-bold">Jean Dupont</h4>
+              <div class="flex text-luxe-gold">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+              </div>
+            </div>
+          </div>
+          <p class="text-gray-300">"L'achat de ma Bentley Continental GT s'est déroulé à la perfection. Le service client est exceptionnel et le véhicule était en parfait état."</p>
+        </div>
+        <div class="bg-gray-800 p-6 rounded-lg">
+          <div class="flex items-center mb-4">
+            <div class="w-12 h-12 rounded-full bg-luxe-gold flex items-center justify-center text-xl font-bold mr-4">M</div>
+            <div>
+              <h4 class="font-bold">Marie Lambert</h4>
+              <div class="flex text-luxe-gold">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+              </div>
+            </div>
+          </div>
+          <p class="text-gray-300">"Je recommande vivement LuxeAuto pour leur professionnalisme et leur sélection de véhicules haut de gamme. Mon Audi A8 est magnifique."</p>
+        </div>
+        <div class="bg-gray-800 p-6 rounded-lg">
+          <div class="flex items-center mb-4">
+            <div class="w-12 h-12 rounded-full bg-luxe-gold flex items-center justify-center text-xl font-bold mr-4">P</div>
+            <div>
+              <h4 class="font-bold">Pierre Moreau</h4>
+              <div class="flex text-luxe-gold">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star-half-alt"></i>
+              </div>
+            </div>
+          </div>
+          <p class="text-gray-300">"Service impeccable pour l'acquisition de ma Porsche Panamera. Le processus d'achat a été simplifié et transparent."</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Call to Action -->
+  <section class="py-16 bg-luxe-gold text-luxe-black">
+    <div class="container mx-auto px-4 text-center">
+      <h2 class="text-3xl font-bold mb-6">Vous ne trouvez pas votre véhicule idéal ?</h2>
+      <p class="text-xl mb-8 max-w-2xl mx-auto">Notre équipe peut vous aider à trouver le véhicule de luxe parfait selon vos critères.</p>
+      <button class="bg-luxe-black hover:bg-gray-900 text-white px-8 py-3 rounded-full font-bold transition">
+        <a href="contact.html" class="block hover:text-luxe-gold transition">Contactez-nous</a>
+      </button>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-luxe-black text-white py-12">
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div>
+          <h3 class="text-xl font-bold text-luxe-gold mb-4">LuxeAuto</h3>
+          <p class="mb-4">Votre concessionnaire de véhicules haut de gamme depuis 2005.</p>
+          <div class="flex space-x-4">
+            <a href="#" class="hover:text-luxe-gold transition"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="hover:text-luxe-gold transition"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="hover:text-luxe-gold transition"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" class="hover:text-luxe-gold transition"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div>
+          <h4 class="font-bold mb-4">Navigation</h4>
+          <ul class="space-y-2">
+            <li><a href="index.html" class="hover:text-luxe-gold transition">Accueil</a></li>
+            <li><a href="inventaire.html" class="hover:text-luxe-gold transition">Inventaire</a></li>
+            <li><a href="services.html" class="hover:text-luxe-gold transition">Services</a></li>
+            <li><a href="apropos.html" class="hover:text-luxe-gold transition">À propos</a></li>
+            <li><a href="contact.html" class="hover:text-luxe-gold transition">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold mb-4">Contact</h4>
+          <ul class="space-y-2">
+            <li class="flex items-center">
+              <i class="fas fa-map-marker-alt mr-2 text-luxe-gold"></i>
+              <span>Grand-Lahou, Côte d'Ivoire</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fas fa-phone-alt mr-2 text-luxe-gold"></i>
+              <span>+2250544979531</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fas fa-envelope mr-2 text-luxe-gold"></i>
+              <span>sanogogodramane117@gmail.com</span>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold mb-4">Horaires</h4>
+          <ul class="space-y-2">
+            <li class="flex justify-between">
+              <span>Lundi - Vendredi</span>
+              <span>9h - 19h</span>
+            </li>
+            <li class="flex justify-between">
+              <span>Samedi</span>
+              <span>10h - 18h</span>
+            </li>
+            <li class="flex justify-between">
+              <span>Dimanche</span>
+              <span>Fermé</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-500">
+        <p>&copy; 2023 LuxeAuto. Tous droits réservés.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal -->
+  <div id="carModal" class="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 hidden">
+    <div class="bg-white rounded-lg max-w-4xl w-full max-h-screen overflow-y-auto">
+      <div class="relative">
+        <button id="closeModal" class="absolute top-4 right-4 text-white bg-black bg-opacity-50 rounded-full p-2 z-10">
+          <i class="fas fa-times"></i>
+        </button>
+        <div class="grid grid-cols-1 lg:grid-cols-2">
+          <div class="relative">
+            <img id="modalCarImage" src="" alt="Car" class="w-full h-full object-cover">
+            <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent h-32"></div>
+          </div>
+          <div class="p-8">
+            <h3 id="modalCarTitle" class="text-2xl font-bold mb-2"></h3>
+            <p id="modalCarPrice" class="text-xl text-luxe-gold font-bold mb-4"></p>
+            
+            <div class="grid grid-cols-2 gap-4 mb-6">
+              <div class="bg-gray-100 p-3 rounded-lg">
+                <div class="flex items-center">
+                  <i class="fas fa-gas-pump text-luxe-gold mr-2"></i>
+                  <span id="modalCarFuel" class="font-medium"></span>
+                </div>
+              </div>
+              <div class="bg-gray-100 p-3 rounded-lg">
+                <div class="flex items-center">
+                  <i class="fas fa-tachometer-alt text-luxe-gold mr-2"></i>
+                  <span id="modalCarKm" class="font-medium"></span>
+                </div>
+              </div>
+              <div class="bg-gray-100 p-3 rounded-lg">
+                <div class="flex items-center">
+                  <i class="fas fa-calendar-alt text-luxe-gold mr-2"></i>
+                  <span id="modalCarYear" class="font-medium"></span>
+                </div>
+              </div>
+              <div class="bg-gray-100 p-3 rounded-lg">
+                <div class="flex items-center">
+                  <i class="fas fa-user-friends text-luxe-gold mr-2"></i>
+                  <span id="modalCarSeats" class="font-medium"></span>
+                </div>
+              </div>
+            </div>
+            
+            <h4 class="font-bold mb-2">Description</h4>
+            <p id="modalCarDescription" class="text-gray-700 mb-6"></p>
+            
+            <div class="flex space-x-4">
+              <button class="bg-luxe-gold hover:bg-yellow-600 text-white px-6 py-3 rounded-lg font-bold flex-1 transition">
+                <i class="fas fa-phone-alt mr-2"></i> Contact
+              </button>
+              <button class="bg-luxe-black hover:bg-gray-900 text-white px-6 py-3 rounded-lg font-bold flex-1 transition">
+                <i class="fas fa-calendar-check mr-2"></i> Essai
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Mobile menu toggle
+    document.getElementById('mobile-menu-button').addEventListener('click', function() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    });
+
+    // Filter functionality
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    filterButtons.forEach(button => {
+      button.addEventListener('click', function() {
+        // Remove active class from all buttons
+        filterButtons.forEach(btn => btn.classList.remove('active'));
+        
+        // Add active class to clicked button
+        this.classList.add('active');
+        
+        const filterValue = this.getAttribute('data-filter');
+        const cars = document.querySelectorAll('[data-category]');
+        
+        cars.forEach(car => {
+          if (filterValue === 'all' || car.getAttribute('data-category') === filterValue) {
+            car.style.display = 'block';
+          } else {
+            car.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // Car details modal
+    function showCarDetails(carModel) {
+      const modal = document.getElementById('carModal');
+      const carData = getCarData(carModel);
+      
+      // Populate modal with car data
+      document.getElementById('modalCarImage').src = carData.image;
+      document.getElementById('modalCarTitle').textContent = carData.title;
+      document.getElementById('modalCarPrice').textContent = carData.price;
+      document.getElementById('modalCarFuel').textContent = carData.fuel;
+      document.getElementById('modalCarKm').textContent = carData.km;
+      document.getElementById('modalCarYear').textContent = carData.year;
+      document.getElementById('modalCarSeats').textContent = carData.seats;
+      document.getElementById('modalCarDescription').textContent = carData.description;
+      
+      // Show modal
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    // Close modal
+    document.getElementById('closeModal').addEventListener('click', function() {
+      document.getElementById('carModal').classList.add('hidden');
+      document.body.style.overflow = 'auto';
+    });
+
+    // Sample car data - in a real app this would come from a database
+    function getCarData(model) {
+      const cars = {
+        audi: {
+          image: 'https://cdn.pixabay.com/photo/2012/11/02/13/02/car-63930_1280.jpg',
+          title: 'Audi A8 L',
+          price: '78 500 €',
+          fuel: 'Diesel',
+          km: '15,000 km',
+          year: '2023',
+          seats: '5 places',
+          description: 'L\'Audi A8 L est le summum du luxe et de la technologie automobile. Avec son intérieur spacieux et ses finitions haut de gamme, ce véhicule offre un confort inégalé.'
+        },
+        limousine: {
+          image: 'imag/8.jpg',
+          title: 'Limousine V28A',
+          price: '85 000 €',
+          fuel: 'Essence',
+          km: '12,000 km',
+          year: '2023',
+          seats: '5 places',
+          description: 'La BMW Série 7 allie performance et élégance avec son moteur puissant et son design sophistiqué. Un véhicule qui ne passe pas inaperçu.'
+        },
+        mercedes: {
+          image: 'https://cdn.pixabay.com/photo/2015/01/19/13/51/car-604019_1280.jpg',
+          title: 'Mercedes Classe S',
+          price: '92 000 €',
+          fuel: 'Hybride',
+          km: '20,000 km',
+          year: '2022',
+          seats: '5 places',
+          description: 'La Mercedes Classe S est la référence en matière de berline de luxe. Son système hybride allie performance et économie de carburant.'
+        },
+        porsche: {
+          image: 'https://cdn.pixabay.com/photo/2017/01/06/19/15/porsche-1957038_1280.jpg',
+          title: 'Porsche Panamera',
+          price: '110 000 €',
+          fuel: 'Essence',
+          km: '5,000 km',
+          year: '2023',
+          seats: '4 places',
+          description: 'La Porsche Panamera combine l\'ADN sportif de Porsche avec le confort d\'une berline grand tourisme. Une voiture qui excelle sur route et sur piste.'
+        },
+        lamborghini: {
+          image: 'https://cdn.pixabay.com/photo/2017/05/25/08/35/lamborghini-2349639_1280.jpg',
+          title: 'Lamborghini Huracán',
+          price: '220 000 €',
+          fuel: 'Essence',
+          km: '8,000 km',
+          year: '2022',
+          seats: '2 places',
+          description: 'La Lamborghini Huracán est une supercar qui allie design agressif et performances exceptionnelles. Un véhicule pour les passionnés de sensations fortes.'
+        },
+        ferrari: {
+          image: 'https://cdn.pixabay.com/photo/2017/02/01/09/06/ferrari-2039490_1280.jpg',
+          title: 'Ferrari 812 Superfast',
+          price: '340 000 €',
+          fuel: 'Essence',
+          km: '4,000 km',
+          year: '2023',
+          seats: '2 places',
+          description: 'La Ferrari 812 Superfast est l\'incarnation de la puissance et de l\'élégance italienne. Avec son moteur V12, elle offre des performances inégalées.'
+        },
+        rollsroyce: {
+          image: 'https://cdn.pixabay.com/photo/2017/08/10/05/43/rolls-royce-2616607_1280.jpg',
+          title: 'Rolls Royce Phantom',
+          price: '450 000 €',
+          fuel: 'Essence',
+          km: '10,000 km',
+          year: '2022',
+          seats: '5 places',
+          description: 'Le Rolls Royce Phantom est le véhicule ultime en matière de luxe automobile. Chaque détail est pensé pour offrir une expérience incomparable.'
+        },
+        maserati: {
+          image: 'https://cdn.pixabay.com/photo/2016/12/06/18/27/maserati-1880381_1280.jpg',
+          title: 'Maserati Quattroporte',
+          price: '95 000 €',
+          fuel: 'Diesel',
+          km: '30,000 km',
+          year: '2021',
+          seats: '5 places',
+          description: 'La Maserati Quattroporte allie le style italien à des performances impressionnantes. Une berline sportive au caractère bien trempé.'
+        },
+        bentley: {
+          image: 'https://cdn.pixabay.com/photo/2016/11/18/21/30/bentley-1836799_1280.jpg',
+          title: 'Bentley Continental GT',
+          price: '280 000 €',
+          fuel: 'Essence',
+          km: '9,000 km',
+          year: '2022',
+          seats: '4 places',
+          description: 'Le Bentley Continental GT est le grand tourisme par excellence. Alliant luxe britannique et performances, c\'est un véhicule d\'exception.'
+        },
+        tesla: {
+          image: 'https://cdn.pixabay.com/photo/2018/05/21/05/54/tesla-3419875_1280.jpg',
+          title: 'Tesla Model S Plaid',
+          price: '130 000 €',
+          fuel: '100% électrique',
+          km: '3,000 km',
+          year: '2023',
+          seats: '5 places',
+          description: 'La Tesla Model S Plaid redéfinit les performances des véhicules électriques avec son accélération foudroyante et son autonomie impressionnante.'
+        }
+      };
+      
+      return cars[model] || cars.audi; // Default to Audi if model not found
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LuxeAuto - Services</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    .hero {
+      background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1494905998402-395d579af36f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+      background-size: cover;
+      background-position: center;
+    }
+    
+    .service-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    }
+    
+    .service-icon {
+      transition: all 0.3s ease;
+    }
+    
+    .service-card:hover .service-icon {
+      transform: scale(1.1);
+      color: #2563eb;
+    }
+  </style>
+</head>
+<body class="font-sans bg-gray-50">
+  <!-- Header -->
+  <header class="bg-black text-white shadow-lg">
+    <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+      <h1 class="text-2xl font-bold text-blue-400">Luxe<span class="text-white">Auto</span></h1>
+      <nav class="hidden md:flex space-x-8">
+        <a href="index.html" class="hover:text-blue-400 transition">Accueil</a>
+        <a href="inventaire.html" class="hover:text-blue-400 transition">Inventaire</a>
+        <a href="services.html" class="text-blue-400 font-semibold">Services</a>
+        <a href="apropos.html" class="hover:text-blue-400 transition">À propos</a>
+        <a href="contact.html" class="hover:text-blue-400 transition">Contact</a>
+      </nav>
+      <button class="md:hidden text-white focus:outline-none">
+        <i class="fas fa-bars text-2xl"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Menu -->
+  <div class="md:hidden bg-gray-800 text-white hidden" id="mobileMenu">
+    <div class="container mx-auto px-6 py-4 flex flex-col space-y-4">
+      <a href="index.html" class="hover:text-blue-400 transition">Accueil</a>
+      <a href="inventaire.html" class="hover:text-blue-400 transition">Inventaire</a>
+      <a href="services.html" class="text-blue-400 font-semibold">Services</a>
+      <a href="apropos.html" class="hover:text-blue-400 transition">À propos</a>
+      <a href="contact.html" class="hover:text-blue-400 transition">Contact</a>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero flex items-center justify-center text-white py-32 md:py-40">
+    <div class="container mx-auto px-6 text-center">
+      <h2 class="text-4xl md:text-5xl font-bold mb-4">Nos Services Premium</h2>
+      <p class="text-xl md:text-2xl max-w-2xl mx-auto">Découvrez tout ce que nous faisons pour faciliter votre achat de voiture de luxe.</p>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section class="py-16 bg-white">
+    <div class="container mx-auto px-6">
+      <h2 class="text-3xl font-bold text-center mb-12">Ce que nous offrons</h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Service Card 1 -->
+        <div class="service-card bg-white rounded-lg shadow-md p-8 transition duration-300 hover:border-blue-400 border border-transparent">
+          <div class="service-icon text-4xl text-blue-500 mb-6 text-center">
+            <i class="fas fa-car"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-3 text-center">Vente de voitures neuves</h3>
+          <p class="text-gray-600 text-center">Un large choix de voitures de luxe : Mercedes, BMW, Audi, Porsche, Ferrari et plus encore.</p>
+        </div>
+        
+        <!-- Service Card 2 -->
+        <div class="service-card bg-white rounded-lg shadow-md p-8 transition duration-300 hover:border-blue-400 border border-transparent">
+          <div class="service-icon text-4xl text-blue-500 mb-6 text-center">
+            <i class="fas fa-coins"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-3 text-center">Financement & Crédit Auto</h3>
+          <p class="text-gray-600 text-center">Des solutions de financement flexibles et personnalisées pour faciliter l'acquisition de votre véhicule.</p>
+        </div>
+        
+        <!-- Service Card 3 -->
+        <div class="service-card bg-white rounded-lg shadow-md p-8 transition duration-300 hover:border-blue-400 border border-transparent">
+          <div class="service-icon text-4xl text-blue-500 mb-6 text-center">
+            <i class="fas fa-tools"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-3 text-center">Entretien & Réparations</h3>
+          <p class="text-gray-600 text-center">Nos experts assurent la maintenance complète de votre voiture avec des pièces d'origine.</p>
+        </div>
+        
+        <!-- Service Card 4 -->
+        <div class="service-card bg-white rounded-lg shadow-md p-8 transition duration-300 hover:border-blue-400 border border-transparent">
+          <div class="service-icon text-4xl text-blue-500 mb-6 text-center">
+            <i class="fas fa-truck"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-3 text-center">Livraison à domicile</h3>
+          <p class="text-gray-600 text-center">Recevez votre voiture partout en Côte d'Ivoire grâce à notre service de livraison rapide et sécurisé.</p>
+        </div>
+        
+        <!-- Service Card 5 -->
+        <div class="service-card bg-white rounded-lg shadow-md p-8 transition duration-300 hover:border-blue-400 border border-transparent">
+          <div class="service-icon text-4xl text-blue-500 mb-6 text-center">
+            <i class="fas fa-shield-alt"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-3 text-center">Assurance Auto</h3>
+          <p class="text-gray-600 text-center">Nous vous accompagnons pour choisir la meilleure assurance adaptée à votre véhicule de luxe.</p>
+        </div>
+        
+        <!-- Service Card 6 -->
+        <div class="service-card bg-white rounded-lg shadow-md p-8 transition duration-300 hover:border-blue-400 border border-transparent">
+          <div class="service-icon text-4xl text-blue-500 mb-6 text-center">
+            <i class="fas fa-headset"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-3 text-center">Conseil personnalisé</h3>
+          <p class="text-gray-600 text-center">Un conseiller dédié disponible 24/7 pour vous guider dans votre achat et vos démarches.</p>
+        </div>
+      </div>
+      
+      <div class="text-center mt-12">
+        <a href="contact.html" class="inline-block bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-8 rounded-lg transition duration-300 transform hover:scale-105 shadow-lg">
+          Demander un service
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us Section -->
+  <section class="py-16 bg-gray-100">
+    <div class="container mx-auto px-6">
+      <h2 class="text-3xl font-bold text-center mb-12">Pourquoi choisir LuxeAuto ?</h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="bg-white p-6 rounded-lg shadow-md text-center">
+          <div class="text-blue-500 text-4xl mb-4">
+            <i class="fas fa-medal"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-2">Expertise</h3>
+          <p class="text-gray-600">15 ans d'expérience dans le marché des véhicules haut de gamme.</p>
+        </div>
+        
+        <div class="bg-white p-6 rounded-lg shadow-md text-center">
+          <div class="text-blue-500 text-4xl mb-4">
+            <i class="fas fa-handshake"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-2">Confiance</h3>
+          <p class="text-gray-600">Plus de 2000 clients satisfaits à travers toute la Côte d'Ivoire.</p>
+        </div>
+        
+        <div class="bg-white p-6 rounded-lg shadow-md text-center">
+          <div class="text-blue-500 text-4xl mb-4">
+            <i class="fas fa-star"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-2">Qualité</h3>
+          <p class="text-gray-600">Tous nos véhicules passent par un contrôle qualité rigoureux.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="py-16 bg-white">
+    <div class="container mx-auto px-6">
+      <h2 class="text-3xl font-bold text-center mb-12">Témoignages</h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div class="bg-gray-50 p-6 rounded-lg border-l-4 border-blue-500">
+          <div class="flex items-center mb-4">
+            <div class="w-12 h-12 rounded-full bg-gray-300 mr-4 overflow-hidden">
+              <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Client" class="w-full h-full object-cover">
+            </div>
+            <div>
+              <h4 class="font-semibold">Jean Kouassi</h4>
+              <div class="flex text-yellow-400">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+              </div>
+            </div>
+          </div>
+          <p class="text-gray-600">"LuxeAuto m'a accompagné dans l'achat de ma Porsche Cayenne. Le service est impeccable et le suivi après-vente exceptionnel."</p>
+        </div>
+        
+        <div class="bg-gray-50 p-6 rounded-lg border-l-4 border-blue-500">
+          <div class="flex items-center mb-4">
+            <div class="w-12 h-12 rounded-full bg-gray-300 mr-4 overflow-hidden">
+              <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Client" class="w-full h-full object-cover">
+            </div>
+            <div>
+              <h4 class="font-semibold">Amina Diarra</h4>
+              <div class="flex text-yellow-400">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star-half-alt"></i>
+              </div>
+            </div>
+          </div>
+          <p class="text-gray-600">"J'ai trouvé la Mercedes de mes rêves grâce à LuxeAuto. Leur expertise en financement m'a permis d'obtenir les meilleures conditions."</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="py-16 bg-blue-600 text-white">
+    <div class="container mx-auto px-6 text-center">
+      <h2 class="text-3xl font-bold mb-6">Prêt à vivre l'expérience LuxeAuto ?</h2>
+      <p class="text-xl mb-8 max-w-2xl mx-auto">Contactez-nous dès aujourd'hui pour discuter de vos besoins en véhicules de luxe.</p>
+      <div class="flex flex-col sm:flex-row justify-center gap-4">
+        <a href="contact.html" class="bg-white text-blue-600 hover:bg-gray-100 font-semibold py-3 px-8 rounded-lg transition duration-300">
+          Nous contacter
+        </a>
+        <a href="tel:+2250544979531" class="border-2 border-white hover:bg-blue-700 font-semibold py-3 px-8 rounded-lg transition duration-300">
+          <i class="fas fa-phone mr-2"></i> Appeler maintenant
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-black text-white py-12">
+    <div class="container mx-auto px-6">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div>
+          <h3 class="text-xl font-bold mb-4 text-blue-400">LuxeAuto</h3>
+          <p class="text-gray-400">Votre concessionnaire de voitures de luxe en Côte d'Ivoire. Excellence, qualité et service premium.</p>
+        </div>
+        
+        <div>
+          <h4 class="text-lg font-semibold mb-4">Services</h4>
+          <ul class="space-y-2">
+            <li><a href="#" class="text-gray-400 hover:text-white transition">Vente de voitures</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition">Financement</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition">Entretien</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition">Assurance</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition">Livraison</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="text-lg font-semibold mb-4">Contact</h4>
+          <ul class="space-y-2 text-gray-400">
+            <li class="flex items-center">
+              <i class="fas fa-map-marker-alt mr-3"></i>
+              <span>Grand-Lahou, Côte d'Ivoire</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fas fa-phone mr-3"></i>
+              <span>+225 0544979531</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fas fa-envelope mr-3"></i>
+              <span>sanogogodramane117@gmail.com</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+        <p class="text-gray-400 mb-4 md:mb-0">&copy; 2025 LuxeAuto - Tous droits réservés</p>
+        <div class="flex space-x-4">
+          <a href="https://wa.me/+2250544979531" target="_blank" class="text-gray-400 hover:text-green-500 transition">
+            <i class="fab fa-whatsapp text-xl"></i>
+          </a>
+          <a href="https://t.me/+2250544979531" target="_blank" class="text-gray-400 hover:text-blue-400 transition">
+            <i class="fab fa-telegram text-xl"></i>
+          </a>
+          <a href="https://instagram.com/dramanesanogo56" target="_blank" class="text-gray-400 hover:text-pink-500 transition">
+            <i class="fab fa-instagram text-xl"></i>
+          </a>
+          <a href="https://facebook.com/votrepage" target="_blank" class="text-gray-400 hover:text-blue-500 transition">
+            <i class="fab fa-facebook text-xl"></i>
+          </a>
+          <a href="https://x.com/dramane7606" target="_blank" class="text-gray-400 hover:text-black transition">
+            <i class="fab fa-x-twitter text-xl"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const mobileMenuButton = document.querySelector('button[class*="md:hidden"]');
+    const mobileMenu = document.getElementById('mobileMenu');
+    
+    mobileMenuButton.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+          behavior: 'smooth'
+        });
+      });
+    });
+  </script>
+</body>
+</html>

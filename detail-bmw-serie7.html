@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BMW Série 7 - LuxeAuto</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    .car-image-gallery {
+      scrollbar-width: none;
+    }
+    .car-image-gallery::-webkit-scrollbar {
+      display: none;
+    }
+    .car-image-main {
+      transition: transform 0.3s ease;
+    }
+    .car-image-main:hover {
+      transform: scale(1.02);
+    }
+    .option-chip {
+      transition: all 0.2s ease;
+    }
+    .option-chip:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
+  </style>
+</head>
+<body class="bg-gray-50 font-sans">
+  <!-- Header -->
+  <header class="bg-gray-900 text-white shadow-lg">
+    <div class="container mx-auto px-4 py-6">
+      <div class="flex flex-col md:flex-row justify-between items-center">
+        <h1 class="text-3xl font-bold mb-4 md:mb-0">
+          <span class="text-blue-400">Luxe</span>Auto
+        </h1>
+        <nav class="flex flex-wrap justify-center gap-4 md:gap-8">
+          <a href="index.html" class="hover:text-blue-400 transition">Accueil</a>
+          <a href="inventaire.html" class="text-blue-400 font-medium">Inventaire</a>
+          <a href="services.html" class="hover:text-blue-400 transition">Services</a>
+          <a href="apropos.html" class="hover:text-blue-400 transition">À propos</a>
+          <a href="contact.html" class="hover:text-blue-400 transition">Contact</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Car Detail Section -->
+  <section class="py-12 px-4">
+    <div class="container mx-auto max-w-6xl">
+      <div class="mb-8">
+        <h2 class="text-4xl font-bold text-gray-900 mb-2">BMW Série 7 <span class="text-blue-600">2023</span></h2>
+        <div class="flex items-center text-gray-600">
+          <span class="mr-4"><i class="fas fa-star text-yellow-400 mr-1"></i> 4.9 (24 avis)</span>
+          <span><i class="fas fa-road mr-1"></i> 12,500 km</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- Car Images -->
+        <div>
+          <div class="rounded-xl overflow-hidden shadow-lg mb-4">
+            <img src="https://cdn.pixabay.com/photo/2015/01/19/13/51/car-604019_1280.jpg" 
+                 alt="BMW Série 7" 
+                 class="car-image-main w-full h-auto object-cover">
+          </div>
+          
+          <div class="car-image-gallery flex gap-2 overflow-x-auto pb-2">
+            <button class="flex-shrink-0 w-24 h-16 rounded overflow-hidden shadow">
+              <img src="https://cdn.pixabay.com/photo/2015/01/19/13/51/car-604019_1280.jpg" 
+                   alt="BMW Série 7" 
+                   class="w-full h-full object-cover">
+            </button>
+            <button class="flex-shrink-0 w-24 h-16 rounded overflow-hidden shadow">
+              <img src="https://cdn.pixabay.com/photo/2016/02/13/13/11/cuba-1197800_1280.jpg" 
+                   alt="BMW Série 7 Intérieur" 
+                   class="w-full h-full object-cover">
+            </button>
+            <button class="flex-shrink-0 w-24 h-16 rounded overflow-hidden shadow">
+              <img src="https://cdn.pixabay.com/photo/2015/09/02/12/25/bmw-918408_1280.jpg" 
+                   alt="BMW Série 7 Moteur" 
+                   class="w-full h-full object-cover">
+            </button>
+            <button class="flex-shrink-0 w-24 h-16 rounded overflow-hidden shadow">
+              <img src="https://cdn.pixabay.com/photo/2015/05/15/14/46/bmw-768801_1280.jpg" 
+                   alt="BMW Série 7 Sièges" 
+                   class="w-full h-full object-cover">
+            </button>
+            <button class="flex-shrink-0 w-24 h-16 rounded overflow-hidden shadow">
+              <img src="https://cdn.pixabay.com/photo/2016/11/22/23/44/porsche-1851242_1280.jpg" 
+                   alt="BMW Série 7 Tableau de bord" 
+                   class="w-full h-full object-cover">
+            </button>
+          </div>
+        </div>
+
+        <!-- Car Info -->
+        <div class="bg-white p-6 rounded-xl shadow-lg">
+          <div class="flex justify-between items-start mb-6">
+            <div>
+              <h3 class="text-3xl font-bold text-blue-600">80 000 €</h3>
+              <p class="text-gray-500">Prix neuf: 95 000 €</p>
+            </div>
+            <div class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-medium">
+              <i class="fas fa-check-circle mr-1"></i> Disponible
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4 mb-6">
+            <div class="bg-gray-50 p-3 rounded-lg">
+              <p class="text-gray-500 text-sm">Marque</p>
+              <p class="font-medium">BMW</p>
+            </div>
+            <div class="bg-gray-50 p-3 rounded-lg">
+              <p class="text-gray-500 text-sm">Année</p>
+              <p class="font-medium">2023</p>
+            </div>
+            <div class="bg-gray-50 p-3 rounded-lg">
+              <p class="text-gray-500 text-sm">Carburant</p>
+              <p class="font-medium">Essence</p>
+            </div>
+            <div class="bg-gray-50 p-3 rounded-lg">
+              <p class="text-gray-500 text-sm">Transmission</p>
+              <p class="font-medium">Automatique</p>
+            </div>
+          </div>
+
+          <div class="mb-6">
+            <h4 class="text-xl font-semibold mb-3">Description</h4>
+            <p class="text-gray-700">
+              La BMW Série 7 2023 incarne l'excellence allemande avec son design élégant et ses technologies de pointe. 
+              Ce véhicule de luxe offre un intérieur en cuir Nappa, un système audio Harman Kardon surround, 
+              une navigation intuitive et des systèmes d'assistance à la conduite avancés pour une expérience de conduite incomparable.
+            </p>
+          </div>
+
+          <div class="mb-8">
+            <h4 class="text-xl font-semibold mb-3">Options incluses</h4>
+            <div class="flex flex-wrap gap-2">
+              <span class="option-chip bg-blue-50 text-blue-700 px-3 py-1 rounded-full text-sm">
+                <i class="fas fa-sun mr-1"></i> Toit panoramique
+              </span>
+              <span class="option-chip bg-blue-50 text-blue-700 px-3 py-1 rounded-full text-sm">
+                <i class="fas fa-fire mr-1"></i> Sièges chauffants
+              </span>
+              <span class="option-chip bg-blue-50 text-blue-700 px-3 py-1 rounded-full text-sm">
+                <i class="fas fa-camera mr-1"></i> Caméra 360°
+              </span>
+              <span class="option-chip bg-blue-50 text-blue-700 px-3 py-1 rounded-full text-sm">
+                <i class="fas fa-shield-alt mr-1"></i> Détecteur de collision
+              </span>
+              <span class="option-chip bg-blue-50 text-blue-700 px-3 py-1 rounded-full text-sm">
+                <i class="fas fa-bluetooth mr-1"></i> Bluetooth
+              </span>
+              <span class="option-chip bg-blue-50 text-blue-700 px-3 py-1 rounded-full text-sm">
+                <i class="fas fa-parking mr-1"></i> Assist. stationnement
+              </span>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-4">
+            <button onclick="window.location.href='inventaire.html'"
+                    class="flex items-center justify-center bg-gray-800 hover:bg-gray-900 text-white px-6 py-3 rounded-lg transition">
+              <i class="fas fa-arrow-left mr-2"></i> Retour à l'inventaire
+            </button>
+            <button class="flex items-center justify-center bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg transition">
+              <i class="fas fa-phone-alt mr-2"></i> Contactez-nous
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Additional Details -->
+      <div class="mt-12 bg-white p-6 rounded-xl shadow-lg">
+        <h3 class="text-2xl font-bold mb-6">Détails techniques</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div>
+            <h4 class="font-semibold text-lg mb-2 text-blue-600">Performances</h4>
+            <ul class="space-y-2">
+              <li class="flex justify-between border-b pb-1">
+                <span class="text-gray-600">Moteur</span>
+                <span class="font-medium">3.0L TwinPower Turbo</span>
+              </li>
+              <li class="flex justify-between border-b pb-1">
+                <span class="text-gray-600">Puissance</span>
+                <span class="font-medium">335 ch</span>
+              </li>
+              <li class="flex justify-between border-b pb-1">
+                <span class="text-gray-600">0-100 km/h</span>
+                <span class="font-medium">5.4 s</span>
+              </li>
+              <li class="flex justify-between border-b pb-1">
+                <span class="text-gray-600">Vitesse max</span>
+                <span class="font-medium">250 km/h</span>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-semibold text-lg mb-2 text-blue-600">Confort</h4>
+            <ul class="space-y-2">
+              <li class="flex justify-between border-b pb-1">
+                <span class="text-gray-600">Sièges</span>
+                <span class="font-medium">Cuir Nappa</span>
+              </li>
+              <li class="flex justify-between border-b pb-1">
+                <span class="text-gray-600">Climatisation</span>
+                <span class="font-medium">4 zones</span>
+              </li>
+              <li class="flex justify-between border-b pb-1">
+                <span class="text-gray-600">Volume coffre</span>
+                <span class="font-medium">515 L</span>
+              </li>
+              <li class="flex justify-between border-b pb-1">
+                <span class="text-gray-600">Suspension</span>
+                <span class="font-medium">Adaptative</span>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-semibold text-lg mb-2 text-blue-600">Sécurité</h4>
+            <ul class="space-y-2">
+              <li class="flex justify-between border-b pb-1">
+                <span class="text-gray-600">Airbags</span>
+                <span class="font-medium">8</span>
+              </li>
+              <li class="flex justify-between border-b pb-1">
+                <span class="text-gray-600">Freinage</span>
+                <span class="font-medium">ABS + ESP</span>
+              </li>
+              <li class="flex justify-between border-b pb-1">
+                <span class="text-gray-600">Aide au maintien</span>
+                <span class="font-medium">Oui</span>
+              </li>
+              <li class="flex justify-between border-b pb-1">
+                <span class="text-gray-600">Détecteur fatigue</span>
+                <span class="font-medium">Oui</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Call to Action -->
+  <section class="bg-blue-600 text-white py-12 px-4">
+    <div class="container mx-auto text-center">
+      <h3 class="text-3xl font-bold mb-4">Intéressé par cette BMW Série 7 ?</h3>
+      <p class="text-xl mb-8 max-w-2xl mx-auto">Contactez-nous dès maintenant pour un essai ou pour plus d'informations.</p>
+      <div class="flex flex-col sm:flex-row justify-center gap-4">
+        <button class="bg-white text-blue-600 hover:bg-gray-100 px-8 py-3 rounded-lg font-medium transition">
+          Rejoingnez-Nous
+        </button>
+        <button class="bg-blue-800 hover:bg-blue-900 px-8 py-3 rounded-lg font-medium transition">
+          <i class="fas fa-envelope mr-2"></i> sanogogodramane117@gamail.com
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-white py-8 px-4">
+    <div class="container mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+        <div>
+          <h4 class="text-xl font-bold mb-4">
+            <span class="text-blue-400">Luxe</span>Auto
+          </h4>
+          <p class="text-gray-400">
+            Votre concessionnaire de véhicules haut de gamme. Excellence, qualité et service premium.
+          </p>
+        </div>
+        <div>
+          <h5 class="font-semibold text-lg mb-4">Navigation</h5>
+          <ul class="space-y-2">
+            <li><a href="index.html" class="text-gray-400 hover:text-white transition">Accueil</a></li>
+            <li><a href="inventaire.html" class="text-gray-400 hover:text-white transition">Inventaire</a></li>
+            <li><a href="services.html" class="text-gray-400 hover:text-white transition">Services</a></li>
+            <li><a href="apropos.html" class="text-gray-400 hover:text-white transition">À propos</a></li>
+            <li><a href="contact.html" class="text-gray-400 hover:text-white transition">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5 class="font-semibold text-lg mb-4">Contact</h5>
+          <ul class="space-y-2 text-gray-400">
+            <li class="flex items-start">
+              <i class="fas fa-map-marker-alt mt-1 mr-3 text-blue-400"></i>
+              <span>Grand-Lahou , Côte d'Ivoire</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fas fa-phone-alt mr-3 text-blue-400"></i>
+              <span>+225 0544979531</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fas fa-envelope mr-3 text-blue-400"></i>
+              <span>sanogogodramane117@gmail.com</span>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h5 class="font-semibold text-lg mb-4">Suivez-nous</h5>
+          <div class="flex space-x-4">
+            <a href="https://wa.me/2250544979531" target="_blank" class="bg-gray-800 hover:bg-green-600 w-10 h-10 rounded-full flex items-center justify-center transition">
+              <i class="fab fa-whatsapp"></i>
+            </a>
+            <a href="https://t.me/+25544979531" target="_blank" class="bg-gray-800 hover:bg-blue-500 w-10 h-10 rounded-full flex items-center justify-center transition">
+              <i class="fab fa-telegram"></i>
+            </a>
+            <a href="https://instagram.com/dramanesanogo56" target="_blank" class="bg-gray-800 hover:bg-pink-600 w-10 h-10 rounded-full flex items-center justify-center transition">
+              <i class="fab fa-instagram"></i>
+            </a>
+            <a href="https://facebook.com/votrepage" target="_blank" class="bg-gray-800 hover:bg-blue-600 w-10 h-10 rounded-full flex items-center justify-center transition">
+              <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="https://x.com/dramane7606" target="_blank" class="bg-gray-800 hover:bg-black w-10 h-10 rounded-full flex items-center justify-center transition">
+              <i class="fab fa-x-twitter"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="border-t border-gray-800 pt-6 text-center text-gray-400">
+        <p>&copy; 2025 LuxeAuto - Tous droits réservés</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Simple image gallery functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      const mainImage = document.querySelector('.car-image-main');
+      const thumbnails = document.querySelectorAll('.car-image-gallery button');
+      
+      thumbnails.forEach(thumb => {
+        thumb.addEventListener('click', function() {
+          const imgSrc = this.querySelector('img').src;
+          mainImage.src = imgSrc;
+        });
+      });
+    });
+  </script>
+</body>
+</html>
